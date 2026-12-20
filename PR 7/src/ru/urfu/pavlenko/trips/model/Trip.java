@@ -2,8 +2,6 @@ package ru.urfu.pavlenko.trips.model;
 
 import ru.urfu.pavlenko.trips.exception.InvalidTripException;
 
-import java.util.Objects;
-
 public abstract class Trip implements Comparable<Trip> {
     private double distance;
     private RoadType road;
@@ -36,19 +34,5 @@ public abstract class Trip implements Comparable<Trip> {
         return "Дистанция: " + distance +
                 ", Дорога: " + road +
                 ", Стоимость поездки: " + calculateCost();
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        Trip trip = (Trip) o;
-        return distance == trip.distance && road == trip.road;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getClass(), distance, road);
     }
 }

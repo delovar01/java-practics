@@ -2,8 +2,6 @@ package ru.urfu.pavlenko.trips.model;
 
 import ru.urfu.pavlenko.trips.exception.InvalidTripException;
 
-import java.util.Objects;
-
 public class ElectricTrip extends Trip {
     private double energyConsumption;
     private double electricityPrice;
@@ -34,19 +32,5 @@ public class ElectricTrip extends Trip {
         return "Поездка на электричестве: " + super.toString() +
                 ", Расход электричества: " + energyConsumption +
                 ", Цена кВ*ч: " + electricityPrice;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!super.equals(o)) return false;
-
-        ElectricTrip trip = (ElectricTrip) o;
-        return energyConsumption == trip.energyConsumption &&
-                electricityPrice == trip.electricityPrice;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), energyConsumption, electricityPrice);
     }
 }

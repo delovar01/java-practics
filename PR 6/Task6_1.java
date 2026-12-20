@@ -1,6 +1,4 @@
 import java.util.Arrays;
-import java.util.Objects;
-
 enum RoadType {
     CITY(1.3),
     HIGHWAY(0.9),
@@ -63,20 +61,6 @@ abstract class Trip implements Comparable<Trip> {
                 ", Дорога: " + road +
                 ", Стоимость поездки: " + calculateCost();
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        Trip trip = (Trip) o;
-        return distance == trip.distance && road == trip.road;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getClass(), distance, road);
-    }
 }
 
 class FuelTrip extends Trip {
@@ -105,20 +89,6 @@ class FuelTrip extends Trip {
                 ", Расход бензина: " + fuelConsumption +
                 ", Топливо: " + fuel.name();
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!super.equals(o)) return false;
-
-        FuelTrip trip = (FuelTrip) o;
-        return fuelConsumption == trip.fuelConsumption &&
-                fuel.equals(trip.fuel);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), fuelConsumption, fuel);
-    }
 }
 
 class ElectricTrip extends Trip {
@@ -146,20 +116,6 @@ class ElectricTrip extends Trip {
         return "Поездка на электричестве: " + super.toString() +
                 ", Расход электричества: " + energyConsumption +
                 ", Цена кВ*ч: " + electricityPrice;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!super.equals(o)) return false;
-
-        ElectricTrip trip = (ElectricTrip) o;
-        return energyConsumption == trip.energyConsumption &&
-                electricityPrice == trip.electricityPrice;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), energyConsumption, electricityPrice);
     }
 }
 
