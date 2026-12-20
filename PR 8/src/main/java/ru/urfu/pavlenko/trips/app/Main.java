@@ -4,6 +4,7 @@ import ru.urfu.pavlenko.trips.service.TripService;
 import ru.urfu.pavlenko.trips.service.TripStorage;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -16,7 +17,7 @@ public class Main {
         try {
             service.setTrips(storage.load());
             System.out.println("Загружено поездок: " + service.size());
-        } catch (IOException e) {
+        } catch (IOException | UncheckedIOException e) {
             System.out.println("Не удалось прочитать файл: " + e.getMessage());
         }
 

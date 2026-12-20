@@ -32,7 +32,7 @@ public class TripStorage {
         CSVFormat format = CSVFormat.DEFAULT.builder()
                 .setHeader()
                 .setSkipHeaderRecord(true)
-                .build();
+                .get();
 
         try (Reader reader = Files.newBufferedReader(file);
              CSVParser parser = format.parse(reader)) {
@@ -51,7 +51,7 @@ public class TripStorage {
     public void save(List<Trip> trips) throws IOException {
         CSVFormat format = CSVFormat.DEFAULT.builder()
                 .setHeader("type", "road", "distance", "consumption", "fuelName", "price")
-                .build();
+                .get();
 
         try (Writer writer = Files.newBufferedWriter(file);
              CSVPrinter printer = new CSVPrinter(writer, format)) {

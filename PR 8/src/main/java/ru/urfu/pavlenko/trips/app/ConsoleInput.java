@@ -50,9 +50,11 @@ public class ConsoleInput {
     }
 
     public String readText(String promt) {
+        sc.nextLine();
+
         while (true) {
             System.out.println(promt);
-            String s = sc.next().trim();
+            String s = sc.nextLine().trim();
 
             if (!s.isEmpty()) {
                 return s;

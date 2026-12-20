@@ -11,7 +11,7 @@ public class FuelTrip extends Trip {
     public FuelTrip(double distance, RoadType road, double fuelConsumption, Fuel fuel) {
         super(distance, road);
 
-        if (fuelConsumption <= 0) {
+        if (!(fuelConsumption > 0)) {
             throw new InvalidTripException("Расход должен быть положительным, а получено " + fuelConsumption);
         }
 

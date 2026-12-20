@@ -11,7 +11,7 @@ public abstract class Trip implements Comparable<Trip> {
     private RoadType road;
 
     public Trip(double distance, RoadType road) {
-        if (distance <= 0) {
+        if (!(distance > 0)) {
             throw new InvalidTripException("Дистанция должна быть положительна, а получено " + distance);
         }
         if (distance > MAX_DISTANCE) {

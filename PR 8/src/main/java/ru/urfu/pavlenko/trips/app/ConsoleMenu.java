@@ -64,7 +64,7 @@ public class ConsoleMenu {
 
         int i = 1;
         for (Trip trip : trips) {
-            System.out.printf("%d. %s, Стоимость: %.2f%n", i, trip, trip.calculateCost());
+            System.out.println(i + ". " + trip);
             i++;
         }
     }
