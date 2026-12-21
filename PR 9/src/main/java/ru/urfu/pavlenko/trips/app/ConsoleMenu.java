@@ -122,6 +122,11 @@ public class ConsoleMenu {
         for (RoadType road : RoadType.values()) {
             System.out.printf("%s: поездок %d, стоимость %.2f%n", road, service.countByRoad(road), service.costByRoad(road));
         }
+
+        Fuel fuel = service.cheapestFuel();
+        if (fuel != null) {
+            System.out.println("Самое дешевое топливо: " + fuel.name() + ", цена " + fuel.price());
+        }
     }
 
     private void save() {

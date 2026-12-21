@@ -13,6 +13,7 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class TripStorage {
@@ -56,7 +57,7 @@ public class TripStorage {
         try (Writer writer = Files.newBufferedWriter(file);
              CSVPrinter printer = new CSVPrinter(writer, format)) {
             for (Trip trip : trips) {
-                printer.printRecord((Object[]) trip.toCsv());
+                printer.printRecord(Arrays.asList(trip.toCsv()));
             }
         }
     }

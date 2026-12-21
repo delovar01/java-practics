@@ -1,5 +1,7 @@
 package ru.urfu.pavlenko.trips.service;
 
+import ru.urfu.pavlenko.trips.model.Fuel;
+import ru.urfu.pavlenko.trips.model.FuelTrip;
 import ru.urfu.pavlenko.trips.model.RoadType;
 import ru.urfu.pavlenko.trips.model.Trip;
 
@@ -62,5 +64,21 @@ public class TripService {
             }
         }
         return sum;
+    }
+
+    public Fuel cheapestFuel() {
+        List<Fuel> fuels = new ArrayList<>();
+        for (Trip trip : trips) {
+            if (trip instanceof FuelTrip) {
+                fuels.add(((FuelTrip) trip).getFuel());
+            }
+        }
+
+        if (fuels.isEmpty()) {
+            return null;
+        }
+
+        Collections.sort(fuels);
+        return fuels.get(0);
     }
 }

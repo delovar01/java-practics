@@ -9,7 +9,7 @@ public class ElectricTrip extends Trip {
     public ElectricTrip(double distance, RoadType road, double energyConsumption, double electricityPrice) {
         super(distance, road);
 
-        if (!(energyConsumption > 0) || !(electricityPrice > 0)) {
+        if (energyConsumption <= 0 || electricityPrice <= 0) {
             throw new InvalidTripException("Расход и цена должны быть положительными");
         }
 
